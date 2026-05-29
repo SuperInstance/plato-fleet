@@ -1,0 +1,9 @@
+[package]
+name = "plato-fleet"
+version = "0.1.0"
+edition = "2021"
+description = "Fleet discovery and resource management for Plato multi-device AI system"
+license = "MIT"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
