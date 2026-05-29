@@ -1,20 +1,19 @@
-# plato-fleet
+# plato-fleet — Fleet Discovery and Resource Management
 
-Fleet discovery and resource management for the Plato multi-device AI system.
+ESP32s, Jetsons, desktops, and cloud instances discover each other and share resources. A Jetson sees its connected ESP32s as "rooms" with sensor capabilities. Star, mesh, and hierarchical topologies detected automatically.
 
-ESP32s, Jetsons, desktops, and cloud instances discover each other and share resources. A Jetson sees its connected ESP32s as "rooms" with sensor capabilities.
+**Part of the [Plato](https://github.com/SuperInstance/plato-shell) ecosystem.**
 
-## Features
+## What This Gives You
 
-- **FleetNode**: Represents a device in the fleet with capabilities, status, and metadata
-- **DeviceType**: ESP32, Jetson, Desktop, Server, Cloud, DGX
-- **FleetRegistry**: Tracks all known nodes, capabilities, and status
-- **NodeCapability**: What a node can do (sensors, compute, storage, models)
-- **ResourceMap**: Distributed resource tracking
-- **FleetTopology**: Star, Mesh, Hierarchical topology detection
-- **DiscoveryProtocol**: mDNS-like discovery simulation
+- **FleetNode** — device representation with capabilities, status, metadata
+- **Device types** — ESP32, Jetson, Desktop, Server, Cloud, DGX
+- **Capability matching** — find the best node for a task by required capability
+- **ESP32-as-room** — sensors become rooms the agent can navigate
+- **Topology detection** — star, mesh, hierarchical layout
+- **Resource summaries** — distributed resource tracking across the fleet
 
-## Usage
+## Quick Start
 
 ```rust
 use plato_fleet::*;
@@ -41,3 +40,18 @@ let rooms = fleet.as_rooms("jetson-1");
 // Resource summary
 let summary = fleet.resource_summary();
 ```
+
+## How It Fits
+
+The backbone of the edge computing story. [openconstruct-esp32](https://github.com/SuperInstance/openconstruct-esp32) nodes register here; [openconstruct-jetson](https://github.com/SuperInstance/openconstruct-jetson) runs the hub. [plato-shell](https://github.com/SuperInstance/plato-shell) uses fleet discovery to present sensor nodes as navigable rooms.
+
+## Installation
+
+```toml
+[dependencies]
+plato-fleet = "0.1"
+```
+
+## License
+
+MIT
